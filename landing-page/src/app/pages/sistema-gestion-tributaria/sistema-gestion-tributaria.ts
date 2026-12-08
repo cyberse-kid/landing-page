@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './sistema-gestion-tributaria.html',
-  styleUrls: ['./sistema-gestion-tributaria.css']
+  styleUrls: ['../project-page.css']
 })
 
 export class GestionTributariaComponent implements OnInit {

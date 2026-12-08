@@ -1,0 +1,243 @@
+<div class="project-page" style="--accent: #0ea5e9; --accent-2: #f472b6">
+  <header class="project-header-nav">
+    <div class="header-content">
+      <button class="back-button" (click)="goBack()">
+        <span class="back-icon">←</span>
+        Volver al Portafolio
+      </button>
+      <h2 class="header-title">Stream Clipper</h2>
+    </div>
+  </header>
+
+  <div class="project-detail">
+    <!-- Hero -->
+    <div class="project-hero">
+      <div class="hero-background"></div>
+      <div class="hero-content">
+        <div class="project-icon-large has-img">
+          <img src="images/proyectos/stream-clipper/icon.png" alt="Ícono de Stream Clipper">
+        </div>
+        <h1 class="project-title">Stream Clipper</h1>
+        <p class="project-tagline">
+          Aplicación de escritorio en Rust que encuentra los mejores momentos de un VOD de stream y los
+          exporta como clips listos para YouTube, TikTok, Shorts y Reels.
+        </p>
+        <div class="project-badges">
+          <span class="badge-primary">Rust + egui</span>
+          <span class="badge-secondary">IA · Whisper</span>
+          <span class="badge-accent">ffmpeg</span>
+          <span class="badge-accent">OCR de Windows</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <!-- Descripción -->
+      <section>
+        <div class="section-icon">📋</div>
+        <h2>Descripción general</h2>
+        <p>
+          Revisar horas de stream para encontrar los momentos buenos es lento. <strong>Stream Clipper</strong> lo
+          automatiza: analiza el audio del video para detectar picos de volumen y energía, transcribe lo que se dice
+          en esos tramos, le pide a una IA que elija y titule los mejores momentos y exporta los clips con ffmpeg.
+        </p>
+        <p>
+          Además, en partidas de <strong>League of Legends</strong> lee el K/D/A del HUD con OCR para detectar
+          kills, multikills y muertes, de forma local y sin red. El resultado se revisa en la propia app antes de
+          exportar: se pueden desmarcar clips, editar títulos y ver una vista previa de cada tramo.
+        </p>
+        <div class="callout">
+          <span class="callout-icon">💡</span>
+          <span>La app <strong>no sube nada</strong> a redes sociales: genera los archivos y tú decides dónde publicarlos.</span>
+        </div>
+      </section>
+
+      <!-- Cómo funciona -->
+      <section>
+        <div class="section-icon">⚙️</div>
+        <h2>Cómo funciona</h2>
+        <ol class="pipeline">
+          <li>
+            <div>
+              <h3>Análisis de audio</h3>
+              <p>ffmpeg extrae el audio y la app calcula métricas de volumen y energía para encontrar segmentos candidatos según un umbral en dB configurable.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Transcripción de voz</h3>
+              <p>Los mejores tramos se transcriben con Whisper (<code>whisper-large-v3-turbo</code> en Groq). Así la IA sabe qué se dijo, incluido el anunciador del juego (“PENTAKILL”).</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Detección de kills (LoL)</h3>
+              <p>Se decodifican solo los fotogramas clave (~1 cada 2 s), se recorta el K/D/A y se lee con <code>Windows.Media.Ocr</code>. Las muertes se confirman por la caída de saturación de la pantalla.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Selección con IA</h3>
+              <p>Se envía a un LLM compatible con la API de OpenAI un resumen JSON de métricas, transcripciones y eventos del juego. La IA elige los momentos y escribe títulos concretos.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Revisión y exportación</h3>
+              <p>Revisas la lista, ajustas títulos y diseños y exportas clips sueltos o un video resumen con fundidos, en copia rápida o recodificando para cortes exactos.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Características -->
+      <section>
+        <div class="section-icon">⭐</div>
+        <h2>Características principales</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Formatos 16:9 y 9:16</h3>
+            <p>Original para YouTube y vertical para TikTok, Shorts y Reels: recorte al centro, fondo desenfocado o pantalla dividida webcam + juego.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎛️</div>
+            <h3>Editor de diseño vertical</h3>
+            <p>Editor visual con vista previa 9:16 en vivo: arrastra los rectángulos del juego y la webcam, ajusta el divisor y guarda un diseño general o por clip.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚔️</div>
+            <h3>Kills y muertes por OCR</h3>
+            <p>Detecta kills, multikills (doble a penta), asistencias y muertes leyendo el HUD, y les da más peso que a los picos de audio.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Caché de análisis</h3>
+            <p>Guarda hasta 50 análisis por video: si vuelves a analizar el mismo VOD con los mismos ajustes no gasta tokens ni tiempo.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">▶️</div>
+            <h3>Vista previa integrada</h3>
+            <p>Reproduce cada tramo con ffplay antes de exportar y exporta un clip vertical al instante, con progreso y opción de cancelar.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Privacidad</h3>
+            <p>Nunca envía el video: a la IA solo llegan métricas y texto, y al proveedor solo el audio de los tramos candidatos. Los temporales se borran al terminar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rendimiento -->
+      <section>
+        <div class="section-icon">📈</div>
+        <h2>Rendimiento medido</h2>
+        <p>Prueba sobre un VOD real de 1 h 55 min (1080p60, 6,3 GB) con la detección de League of Legends activada.</p>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-number">~90 s</div>
+            <h4>Detección de eventos</h4>
+            <p>Para recorrer casi 2 horas de video (build de depuración)</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-number">~35 MB</div>
+            <h4>RAM de la app</h4>
+            <p>Más ~100 MB del proceso de ffmpeg</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-number">~2 s</div>
+            <h4>Resolución</h4>
+            <p>Precisión de un evento, según el intervalo de fotogramas clave</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-number">0</div>
+            <h4>Subidas automáticas</h4>
+            <p>Todo queda en tu equipo; tú publicas los clips</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arquitectura -->
+      <section>
+        <div class="section-icon">🧩</div>
+        <h2>Arquitectura</h2>
+        <p>El análisis corre en un hilo aparte que envía eventos de progreso a la interfaz, así la UI nunca se congela.</p>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Módulo</th><th>Responsabilidad</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pipeline.rs</code></td><td>Orquesta análisis, IA y exportación en un hilo separado.</td></tr>
+              <tr><td><code>ai.rs</code></td><td>Cliente de la API de IA y parseo de las sugerencias.</td></tr>
+              <tr><td><code>media/analysis</code></td><td>Métricas de audio y detección de picos.</td></tr>
+              <tr><td><code>media/lol · ocr</code></td><td>Lectura del K/D/A y detección de kills y muertes.</td></tr>
+              <tr><td><code>media/export</code></td><td>Corte de clips, formatos verticales y video resumen con ffmpeg.</td></tr>
+              <tr><td><code>ui/</code></td><td>Interfaz egui: ajustes, panel principal, revisión, timeline y editor de diseño.</td></tr>
+              <tr><td><code>config.rs · cache.rs</code></td><td>Configuración en TOML y caché de análisis por video.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section>
+        <div class="section-icon">💻</div>
+        <h2>Stack tecnológico</h2>
+        <div class="tech-stack">
+          <span class="tech-badge">Rust 2024</span>
+          <span class="tech-badge">egui / eframe</span>
+          <span class="tech-badge">ffmpeg · ffprobe · ffplay</span>
+          <span class="tech-badge">Groq API</span>
+          <span class="tech-badge">Whisper</span>
+          <span class="tech-badge">Windows OCR</span>
+          <span class="tech-badge">serde · TOML</span>
+          <span class="tech-badge">ureq + rustls</span>
+          <span class="tech-badge">cpal</span>
+        </div>
+      </section>
+
+      <!-- Repositorio -->
+      <section>
+        <div class="section-icon">🔗</div>
+        <h2>Repositorio y descarga</h2>
+        <p>
+          El repositorio incluye <code>StreamClipper.exe</code> ya compilado: basta con descargar el ZIP, ejecutar
+          <code>Instalar-ffmpeg.bat</code> una vez y pegar una API key gratuita de Groq.
+        </p>
+        <div class="github-card">
+          <div class="github-card-info">
+            <div class="github-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <div class="github-card-text">
+              <h3>cyberse-kid / stream-clipper</h3>
+              <p>Código fuente en Rust, ejecutable para Windows y guía de uso paso a paso.</p>
+            </div>
+          </div>
+          <a href="https://github.com/cyberse-kid/stream-clipper" target="_blank" rel="noopener noreferrer" class="github-button">
+            Ver en GitHub →
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="project-footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>¿Te interesa este proyecto?</h3>
+        <p>Contáctame para más información o para conversar sobre herramientas de automatización de video y contenido.</p>
+      </div>
+      <div class="footer-actions">
+        <a href="https://wa.me/56933674123" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
+          💬 Contactar por WhatsApp
+        </a>
+        <button class="back-to-home-button" (click)="goBack()">Volver al Portafolio</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Nicolás Contreras - Desarrollador Full Stack</p>
+    </div>
+  </footer>
+</div>

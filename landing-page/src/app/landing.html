@@ -1,163 +1,232 @@
+<!-- Fondo decorativo -->
+<div class="bg-decor" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
 <!-- Header / Navegación -->
 <header class="header">
   <nav class="navbar">
-    <div class="logo">
-      <h2>NC</h2>
-    </div>
-    <ul class="nav-links">
-      <li><a (click)="scrollToSection('inicio')" class="nav-link">Inicio</a></li>
-      <li><a (click)="scrollToSection('sobre-mi')" class="nav-link">Sobre Mí</a></li>
-      <li><a (click)="scrollToSection('proyectos')" class="nav-link">Proyectos</a></li>
-      <li><a (click)="scrollToSection('contacto')" class="nav-link">Contáctame</a></li>
+    <button class="logo" (click)="scrollToSection('inicio')" aria-label="Ir al inicio">
+      <span class="logo-mark">NC</span>
+      <span class="logo-text">Nicolás Contreras</span>
+    </button>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.open]="menuOpen"
+            [attr.aria-expanded]="menuOpen" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><button (click)="scrollToSection('sobre-mi')" class="nav-link">Sobre mí</button></li>
+      <li><button (click)="scrollToSection('stack')" class="nav-link">Stack</button></li>
+      <li><button (click)="scrollToSection('proyectos')" class="nav-link">Proyectos</button></li>
+      <li><button (click)="scrollToSection('contacto')" class="nav-link nav-cta">Contáctame</button></li>
     </ul>
   </nav>
 </header>
 
-<!-- Sección Inicio -->
-<section id="inicio" class="section hero-section">
-  <div class="hero-content">
-    <h1 class="hero-title">¡Bienvenido a mi Portafolio!</h1>
-    <p class="hero-subtitle">Desarrollador Full Stack Junior</p>
-    <p class="hero-description">Creando soluciones digitales innovadoras</p>
-    <button (click)="scrollToSection('proyectos')" class="cta-button">Ver Proyectos</button>
-  </div>
-</section>
+<main>
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="status-pill"><span class="status-dot"></span> Disponible para proyectos</span>
+        <h1 class="hero-title">
+          Hola, soy <span class="gradient-text">Nicolás Contreras</span>
+        </h1>
+        <p class="hero-role">Desarrollador Full Stack · IA aplicada</p>
+        <p class="hero-description">
+          Construyo aplicaciones web, APIs y herramientas de escritorio que resuelven problemas reales:
+          desde plataformas de reclutamiento con visión por computadora hasta chatbots de ventas para WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <button (click)="scrollToSection('proyectos')" class="btn btn-primary">
+            Ver proyectos <span class="btn-arrow">→</span>
+          </button>
+          <button (click)="scrollToSection('contacto')" class="btn btn-ghost">Hablemos</button>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>4</strong><span>proyectos destacados</span></li>
+          <li><strong>3</strong><span>lenguajes: Python, TypeScript, Rust</span></li>
+          <li><strong>IA</strong><span>LLMs, Whisper y visión</span></li>
+        </ul>
+      </div>
 
-<!-- Sección Sobre Mí -->
-<section id="sobre-mi" class="section about-section">
-  <div class="container">
-    <h2 class="section-title">Sobre Mí</h2>
-    <div class="about-content">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="code-card">
+          <div class="code-card-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="code-card-file">nicolas.ts</span>
+          </div>
+          <pre class="code"><code><span class="k">const</span> <span class="v">dev</span> = &#123;
+  nombre: <span class="s">'Nicolás Contreras'</span>,
+  rol: <span class="s">'Full Stack'</span>,
+  frontend: [<span class="s">'Angular'</span>, <span class="s">'React'</span>],
+  backend: [<span class="s">'Django'</span>, <span class="s">'DRF'</span>],
+  extra: [<span class="s">'Rust'</span>, <span class="s">'IA'</span>],
+  cafe: <span class="n">Infinity</span>,
+&#125;;</code></pre>
+        </div>
+        <div class="float-chip chip-1">⚡ Angular 21</div>
+        <div class="float-chip chip-2">🦀 Rust</div>
+        <div class="float-chip chip-3">🧠 Groq LLM</div>
+      </div>
+    </div>
+
+    <button class="scroll-hint" (click)="scrollToSection('sobre-mi')" aria-label="Bajar a Sobre mí">
+      <span></span>
+    </button>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi" class="section">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow">01 · Sobre mí</p>
+        <h2 class="section-title">Código pensado para <span class="gradient-text">usarse</span>, no solo para compilar.</h2>
+      </div>
       <div class="about-text">
-        <p class="about-intro">
-          Hola, soy <span class="highlight">Nicolás Contreras</span>, un desarrollador Full Stack Junior 
-          apasionado por crear experiencias digitales excepcionales.
+        <p>
+          Soy <strong>Nicolás Contreras</strong>, desarrollador Full Stack. Trabajo principalmente con
+          <strong>Python</strong> y <strong>Django</strong> en el backend y con <strong>Angular</strong> y
+          <strong>React</strong> en el frontend, construyendo soluciones completas y escalables.
         </p>
-        <p class="about-description">
-          Cuento con sólidos conocimientos en lenguajes como <strong>Python</strong>, <strong>TypeScript</strong> 
-          y <strong>HTML</strong>. En el desarrollo de aplicaciones utilizo <strong>Django</strong> para el 
-          backend y <strong>Angular</strong> para el frontend, permitiéndome construir soluciones completas 
-          y escalables.
+        <p>
+          Me gusta integrar <strong>inteligencia artificial</strong> donde aporta valor de verdad: análisis de CVs con LLMs,
+          transcripción de audio con Whisper, detección de emociones y automatización de flujos. Cuando el
+          rendimiento importa, también programo en <strong>Rust</strong>.
         </p>
-        <p class="about-mission">
-          Mi objetivo es seguir creciendo profesionalmente mientras aporto valor a través de proyectos 
-          innovadores que marquen la diferencia.
+        <p>
+          Mi objetivo es seguir creciendo profesionalmente aportando a proyectos que marquen la diferencia.
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="section section-tight">
+    <div class="container">
+      <p class="eyebrow">02 · Stack</p>
+      <h2 class="section-title">Herramientas con las que trabajo</h2>
       <div class="skills-grid">
-        <div class="skill-card">
-          <h3>Frontend</h3>
-          <p>Angular, TypeScript, HTML, CSS</p>
+        @for (group of skills; track group.title) {
+          <article class="skill-card">
+            <div class="skill-head">
+              <span class="skill-icon">{{ group.icon }}</span>
+              <h3>{{ group.title }}</h3>
+            </div>
+            <ul class="chip-list">
+              @for (item of group.items; track item) {
+                <li class="chip">{{ item }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos" class="section">
+    <div class="container">
+      <p class="eyebrow">03 · Proyectos</p>
+      <h2 class="section-title">Proyectos destacados</h2>
+      <p class="section-lead">Cada uno tiene su propia página con la documentación, el stack y cómo funciona por dentro.</p>
+
+      <div class="projects-grid">
+        @for (p of projects; track p.slug; let i = $index) {
+          <a class="project-card" [routerLink]="['/proyecto', p.slug]" [style.--accent]="p.accent">
+            <div [class]="'project-cover cover-' + p.coverStyle">
+              @if (p.coverStyle === 'shot') {
+                <img [src]="p.cover" [alt]="'Captura de ' + p.title" loading="lazy">
+              } @else if (p.coverStyle === 'icon') {
+                <img class="cover-logo" [src]="p.cover" [alt]="'Ícono de ' + p.title" loading="lazy">
+                <div class="cover-wave" aria-hidden="true">
+                  @for (b of [1,2,3,4,5,6,7,8,9,10,11,12]; track b) { <span></span> }
+                </div>
+              } @else {
+                <div class="cover-chat" aria-hidden="true">
+                  <div class="bubble in">Hola, ¿tienen stock?</div>
+                  <div class="bubble out">¡Sí! ¿Te envío el catálogo? 🤖</div>
+                  <div class="bubble in">Quiero cotizar</div>
+                  <div class="lead-toast">🔔 Nuevo lead detectado</div>
+                </div>
+              }
+              <span class="project-index">0{{ i + 1 }}</span>
+            </div>
+            <div class="project-body">
+              <span class="project-kind">{{ p.icon }} {{ p.kind }}</span>
+              <h3 class="project-title">{{ p.title }}</h3>
+              <p class="project-description">{{ p.description }}</p>
+              <ul class="chip-list small">
+                @for (t of p.tags; track t) { <li class="chip">{{ t }}</li> }
+              </ul>
+              <span class="project-link">Ver documentación <span class="btn-arrow">→</span></span>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="section">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <p class="eyebrow">04 · Contacto</p>
+          <h2 class="section-title">¿Tienes un proyecto en mente? <span class="gradient-text">Hablemos.</span></h2>
+          <p class="section-lead">Respondo rápido por WhatsApp. También puedes escribirme por correo o redes.</p>
+          <a href="https://wa.me/56933674123" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            💬 Contactar por WhatsApp
+          </a>
         </div>
-        <div class="skill-card">
-          <h3>Backend</h3>
-          <p>Django, Python</p>
+
+        <div class="social-list">
+          <a href="https://github.com/cyberse-kid" target="_blank" rel="noopener noreferrer" class="social-card">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </span>
+            <span class="social-info"><span class="social-name">GitHub</span><span class="social-handle">cyberse-kid</span></span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="mailto:nicolas.contreras76@inacapmail.cl" class="social-card">
+            <span class="social-icon">✉️</span>
+            <span class="social-info"><span class="social-name">Email</span><span class="social-handle">nicolas.contreras76&#64;inacapmail.cl</span></span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://wa.me/56933674123" target="_blank" rel="noopener noreferrer" class="social-card">
+            <span class="social-icon">💬</span>
+            <span class="social-info"><span class="social-name">WhatsApp</span><span class="social-handle">+56 9 3367 4123</span></span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://www.instagram.com/nicolas_click.wise" target="_blank" rel="noopener noreferrer" class="social-card">
+            <span class="social-icon">📷</span>
+            <span class="social-info"><span class="social-name">Instagram</span><span class="social-handle">&#64;nicolas_click.wise</span></span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@nicolas_click.wise" target="_blank" rel="noopener noreferrer" class="social-card">
+            <span class="social-icon">🎵</span>
+            <span class="social-info"><span class="social-name">TikTok</span><span class="social-handle">&#64;nicolas_click.wise</span></span>
+            <span class="social-arrow">↗</span>
+          </a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- Sección Proyectos -->
-<section id="proyectos" class="section projects-section">
-  <div class="container">
-    <h2 class="section-title">Mis Proyectos</h2>
-    <div class="projects-grid">
-      
-      <!-- Proyecto 1: Sistema de Gestión Tributaria -->
-      <div class="project-card" (click)="navigateToProject('gestion-tributaria')">
-        <div class="project-icon">📊</div>
-        <h3 class="project-title">Sistema de Gestión Tributaria</h3>
-        <p class="project-description">
-          Aplicación web desarrollada con Angular y Django para la gestión y almacenamiento 
-          eficiente de datos tributarios. Facilita el control y organización de información 
-          fiscal de manera segura y accesible.
-        </p>
-        <div class="project-tags">
-          <span class="tag">Angular</span>
-          <span class="tag">Django</span>
-          <span class="tag">Python</span>
-        </div>
-        <div class="project-link">Ver más →</div>
-      </div>
-
-      <!-- Proyecto 2: SmartRecruit -->
-      <div class="project-card" (click)="navigateToProject('smartrecruit')">
-        <div class="project-icon">🤖</div>
-        <h3 class="project-title">SmartRecruit</h3>
-        <p class="project-description">
-          Software inteligente de selección de personal que revoluciona el proceso de reclutamiento. 
-          Utiliza IA para filtrar y analizar currículums automáticamente, además de optimizar 
-          entrevistas laborales mediante análisis predictivo.
-        </p>
-        <div class="project-tags">
-          <span class="tag">Inteligencia Artificial</span>
-          <span class="tag">React</span>
-          <span class="tag">Django</span>
-        </div>
-        <div class="project-link">Ver más →</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Sección Contacto -->
-<section id="contacto" class="section contact-section">
-  <div class="container">
-    <h2 class="section-title">Contáctame</h2>
-    <p class="contact-subtitle">¿Tienes un proyecto en mente? ¡Hablemos!</p>
-    
-    <!-- Redes Sociales -->
-    <div class="social-links">
-      <h3>Sígueme en mis redes</h3>
-      
-      <a href="https://www.instagram.com/nicolas_click.wise" target="_blank" class="social-card instagram">
-        <div class="social-icon">📷</div>
-        <div class="social-info">
-          <span class="social-name">Instagram</span>
-          <span class="social-handle">@nicolas_click.wise</span>
-        </div>
-      </a>
-
-      <a href="https://www.tiktok.com/@nicolas_click.wise" target="_blank" class="social-card tiktok">
-        <div class="social-icon">🎵</div>
-        <div class="social-info">
-          <span class="social-name">TikTok</span>
-          <span class="social-handle">@nicolas_click.wise</span>
-        </div>
-      </a>
-
-      <a href="https://wa.me/56933674123" target="_blank" class="social-card whatsapp">
-        <div class="social-icon">💬</div>
-        <div class="social-info">
-          <span class="social-name">WhatsApp</span>
-          <span class="social-handle">+56 9 3367 4123</span>
-        </div>
-      </a>
-
-      <a href="mailto:nicolas.contreras76@inacapmail.cl" class="social-card email">
-        <div class="social-icon">✉️</div>
-        <div class="social-info">
-          <span class="social-name">Email</span>
-          <span class="social-handle">nicolas.contreras76@inacapmail.cl</span>
-        </div>
-      </a>
-    </div>
-
-    <!-- Mensaje y Botón de WhatsApp -->
-    <div class="contact-whatsapp-wrapper">
-      
-      <a href="https://wa.me/56933674123" target="_blank" class="whatsapp-button">
-        <span class="whatsapp-icon">💬</span>
-        Contactar por WhatsApp
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- Footer -->
 <footer class="footer">
-  <p>&copy; 2024 Nicolás Contreras. Todos los derechos reservados.</p>
+  <div class="container footer-inner">
+    <span class="logo-mark small">NC</span>
+    <p>&copy; {{ year }} Nicolás Contreras · Hecho con Angular</p>
+    <button class="to-top" (click)="scrollToSection('inicio')">Volver arriba ↑</button>
+  </div>
 </footer>

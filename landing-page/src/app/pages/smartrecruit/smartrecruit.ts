@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './smartrecruit.html',
-  styleUrls: ['./smartrecruit.css']
+  styleUrls: ['../project-page.css']
 })
 export class SmartrecruitComponent implements OnInit {
 
